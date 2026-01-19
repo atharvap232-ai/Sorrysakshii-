@@ -1,0 +1,354 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html>
+<head>
+<title>Sorry Sakshi ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    text-align:center;
+    font-family: 'Dancing Script', cursive;
+    background: #ffe6f2;
+    overflow:hidden;
+}
+
+/* ========== NEW INTRO PAGE ========== */
+#intro{
+    background:white;
+    width:100%;
+    height:100vh;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:10;
+}
+
+/* Pink hearts background */
+.heart-bg{
+    font-size:30px;
+    color:#ff66b2;
+    position:absolute;
+}
+
+.h1{ top:10%; left:10%; }
+.h2{ top:20%; right:15%; }
+.h3{ bottom:15%; left:20%; }
+.h4{ bottom:10%; right:10%; }
+
+/* Center content */
+.intro-box{
+    margin-top:120px;
+}
+
+/* Arrow now POINTS to the mail */
+.arrow{
+    font-size:40px;
+    margin-left:60px;
+}
+
+/* ENVELOPE CONTAINER */
+.mail-box{
+    position:relative;
+    display:inline-block;
+    margin-top:20px;
+    cursor:pointer;
+}
+
+/* Envelope */
+.envelope{
+    font-size:120px;
+    display:block;
+    transition: transform 0.5s;
+}
+
+/* Letter that comes out */
+.letter{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    top:60px;
+    width:180px;
+    height:100px;
+    background:#ffe6f2;
+    border:2px solid #ff66b2;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    color:#d63384;
+    opacity:0;
+    transition: all 0.8s ease-out;
+}
+
+/* When opened */
+.open .letter{
+    top:-60px;
+    opacity:1;
+}
+
+.open .envelope{
+    transform: rotate(-10deg) scale(1.1);
+}
+
+/* Heart burst from envelope */
+.burst-heart{
+    position:absolute;
+    font-size:25px;
+    color:#ff66b2;
+    animation: burstUp 1.5s ease-out forwards;
+}
+
+@keyframes burstUp{
+    0%{ transform:translate(0,0) scale(1); opacity:1; }
+    100%{ transform:translate(var(--x), var(--y)) scale(1.5); opacity:0; }
+}
+
+/* ========== FLOATING HEARTS (AFTER INTRO) ========== */
+.heart{
+    position:fixed;
+    bottom:-50px;
+    font-size:25px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{ bottom:-50px; opacity:1; }
+    100%{ bottom:100%; opacity:0; }
+}
+
+/* Background elements (clean corners) */
+.bg-item{
+    position:fixed;
+    width:70px;
+    opacity:0.7;
+    z-index:-1;
+}
+
+.teddy1{ top:5%; left:2%; }
+.teddy2{ bottom:5%; right:2%; }
+.choco1{ top:5%; right:2%; }
+.choco2{ bottom:5%; left:2%; }
+.flower1{ top:2%; left:50%; transform:translateX(-50%); }
+.flower2{ bottom:2%; left:50%; transform:translateX(-50%); }
+
+.container{
+    margin-top:90px;
+}
+
+h1{
+    color:#d63384;
+    font-size:36px;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:20px;
+    font-size:18px;
+    cursor:pointer;
+    font-family: 'Dancing Script', cursive;
+}
+
+.ok{
+    background:#ff66b2;
+    color:white;
+}
+
+.no{
+    background:#ffcccc;
+    color:black;
+}
+
+.hidden{
+    display:none;
+}
+
+.flowers img{
+    width:120px;
+    margin:10px;
+}
+
+.panda{
+    width:150px;
+}
+
+/* Thank you text */
+.thank-msg{
+    max-width:650px;
+    margin:auto;
+    line-height:1.6;
+    font-size:20px;
+    color:#7a0040;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ========== INTRO PAGE ========== -->
+<div id="intro">
+    <div class="heart-bg h1">💗</div>
+    <div class="heart-bg h2">💓</div>
+    <div class="heart-bg h3">💖</div>
+    <div class="heart-bg h4">💕</div>
+
+    <div class="intro-box">
+        <h1 style="color:#ff66b2;">Hey Sakshi… Click here</h1>
+        <div class="arrow">👉</div>
+
+        <div class="mail-box" id="mailBox" onclick="openMail()">
+            <div class="letter">For Sakshi ❤️</div>
+            <div class="envelope">💌</div>
+        </div>
+    </div>
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.onload = function(){
+    document.getElementById("bgMusic").play();
+};
+
+function burstHearts(){
+    const box = document.getElementById("mailBox");
+
+    for(let i=0;i<12;i++){
+        const h = document.createElement("div");
+        h.innerHTML = "💗";
+        h.className = "burst-heart";
+        h.style.setProperty("--x", (Math.random()*200 - 100) + "px");
+        h.style.setProperty("--y", (-150 - Math.random()*100) + "px");
+
+        h.style.left = "50%";
+        h.style.top = "50%";
+        box.appendChild(h);
+
+        setTimeout(()=>{ h.remove(); },1500);
+    }
+}
+
+function openMail(){
+    const box = document.getElementById("mailBox");
+    box.classList.add("open");
+    burstHearts();
+
+    // IMPORTANT FIX: guaranteed page change
+    setTimeout(()=>{
+        document.getElementById("intro").style.display = "none";
+        document.getElementById("page1").classList.remove("hidden");
+    },1200);
+}
+</script>
+
+<!-- Floating Hearts -->
+<script>
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },6000);
+}
+setInterval(createHeart, 400);
+</script>
+
+<!-- Background elements -->
+<img class="bg-item teddy1" src="https://cdn-icons-png.flaticon.com/512/742/742774.png">
+<img class="bg-item teddy2" src="https://cdn-icons-png.flaticon.com/512/742/742774.png">
+
+<img class="bg-item choco1" src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png">
+<img class="bg-item choco2" src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png">
+
+<img class="bg-item flower1" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+<img class="bg-item flower2" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+<!-- PAGE 2 -->
+<div id="page1" class="container hidden">
+    <h1>Please forgive me, Sakshi? 🥺</h1>
+    <button class="ok" onclick="thankYou()">OK</button>
+    <button class="no" onclick="showPage2()">NO</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page2" class="container hidden">
+    <h1>We are only 4 months together… Please Sakshi 😢</h1>
+    <button class="ok" onclick="thankYou()">OK</button>
+    <button class="no" onclick="showPage3()">NO</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page3" class="container hidden">
+    <h1>Sorry Sakshi 💖</h1>
+
+    <div class="flowers">
+        <img src="https://cdn-icons-png.flaticon.com/512/415/415731.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/415/415682.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/415/415682.png">
+    </div>
+
+    <br>
+    <img class="panda" src="https://cdn-icons-png.flaticon.com/512/742/742774.png">
+
+    <br><br>
+    <button class="ok" onclick="thankYou()">OK</button>
+</div>
+
+<!-- THANK YOU PAGE -->
+<div id="thankyou" class="container hidden">
+    <h1>Thank You, Sakshi! ❤️</h1>
+
+    <div class="thank-msg" id="typedText"></div>
+
+    <h3>— From Atharva</h3>
+</div>
+
+<script>
+function showPage2(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+}
+
+function showPage3(){
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.remove("hidden");
+}
+
+function thankYou(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.add("hidden");
+    document.getElementById("thankyou").classList.remove("hidden");
+
+    typeMessage();
+}
+
+/* Typing effect */
+const message = 
+"Thank you for giving me another chance, my love.\n\n" +
+"I promise to understand you better and care more.\n\n" +
+"Your happiness means everything to me, Sakshi.\n\n" +
+"I’m grateful to have you in my life every day.\n\n" +
+"Forever yours — with all my heart. 💕";
+
+let i = 0;
+function typeMessage(){
+    if(i < message.length){
+        document.getElementById("typedText").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeMessage, 50);
+    }
+}
+</script>
+
+</body>
+</html>
